@@ -32,13 +32,13 @@ class AccelerometerFragment : Fragment(), SensorEventListener {
     private lateinit var tvSteps: TextView
     private lateinit var tvFallStatus: TextView
     private lateinit var btnResetSteps: Button
-    private lateinit var btnAddStep: Button
     private lateinit var btnToggleSensor: Button
 
     private var stepCount = 0
     private var initialStepCount = -1
     private var lastMagnitude = 0f
-    private var avgMagnitude = 9.8f
+    private var gravity = 9.8f
+    private var lastLinearAccel = 0f
     private var isSensorRunning = true
 
     private var lastStepTime = 0L
@@ -59,7 +59,6 @@ class AccelerometerFragment : Fragment(), SensorEventListener {
         tvSteps = view.findViewById(R.id.tvSteps)
         tvFallStatus = view.findViewById(R.id.tvFallStatus)
         btnResetSteps = view.findViewById(R.id.btnResetSteps)
-        btnAddStep = view.findViewById(R.id.btnAddStep)
         btnToggleSensor = view.findViewById(R.id.btnToggleSensor)
 
         sensorManager = requireActivity().getSystemService(Context.SENSOR_SERVICE) as SensorManager
@@ -70,11 +69,6 @@ class AccelerometerFragment : Fragment(), SensorEventListener {
             stepCount = 0
             initialStepCount = -1
             tvSteps.text = "0"
-        }
-
-        btnAddStep.setOnClickListener {
-            stepCount++
-            tvSteps.text = stepCount.toString()
         }
 
         btnToggleSensor.setOnClickListener {
@@ -143,17 +137,19 @@ class AccelerometerFragment : Fragment(), SensorEventListener {
 
                 val magnitude = sqrt((x * x + y * y + z * z).toDouble()).toFloat()
 
-                // If hardware step counter is not available, use dynamic delta / variance step detection
+                // If hardware step counter is not available, use gravity filtering & peak detection
                 if (stepCounterSensor == null) {
-                    val currentTime = System.currentTimeMillis()
-                    avgMagnitude = 0.85f * avgMagnitude + 0.15f * magnitude
-                    val delta = magnitude - avgMagnitude
+                    gravity = 0.9f * gravity + 0.1f * magnitude
+                    val linearAcceleration = magnitude - gravity
 
-                    if (delta > 1.1f && (currentTime - lastStepTime > 300)) {
+                    val currentTime = System.currentTimeMillis()
+                    // Detect step peak when linear acceleration exceeds threshold with debounce
+                    if (linearAcceleration > 0.7f && lastLinearAccel <= 0.7f && (currentTime - lastStepTime > 250)) {
                         stepCount++
                         tvSteps.text = stepCount.toString()
                         lastStepTime = currentTime
                     }
+                    lastLinearAccel = linearAcceleration
                 }
 
                 // Fall Detection Algorithm

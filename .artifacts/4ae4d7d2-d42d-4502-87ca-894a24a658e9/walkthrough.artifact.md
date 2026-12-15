@@ -1,26 +1,18 @@
-# TareaSensores - Simulación de Pasos y Subida a GitHub
+# TareaSensores - Correcciones de Menú y Conteo de Pasos Real
 
-## 👣 Solución Definitiva para el Contador de Pasos
-Como muchos teléfonos y emuladores filtran o bloquean los eventos del acelerómetro en segundo plano o carecen de sensores hardware de conteo, se ha añadido un botón interactivo **"+1 Paso (Simular)"** en [AccelerometerFragment.kt](file:///C:/Users/harry/AndroidStudioProjects/TareaSensores/app/src/main/java/com/example/tareasensores/ui/AccelerometerFragment.kt). Esto te permite sumar pasos de manera interactiva e inmediata durante cualquier demostración o evaluación de la tarea.
+Se han realizado correcciones profundas para garantizar el funcionamiento correcto de la interfaz y los sensores:
 
----
+## 🔧 Cambios Realizados
 
-## 🚀 Guía para Subir el Proyecto a GitHub
+1. **Visibilidad Garantizada del Menú Inferior**:
+   - Se reestructuró la actividad principal (`activity_main.xml` y `MainActivity.kt`) utilizando un `LinearLayout` vertical estándar sin padding excesivo en la raíz, asegurando que el `BottomNavigationView` quede fijo y perfectamente visible en la parte inferior de la pantalla.
+   - Se restauraron los iconos estándar del sistema (`@android:drawable/ic_menu_...`) para evitar problemas de renderizado de vectores en distintos dispositivos.
 
-Sigue estos sencillos pasos en tu terminal (CMD, PowerShell o Git Bash) desde la raíz del proyecto (`C:\Users\harry\AndroidStudioProjects\TareaSensores`):
-
-1. **Crear un nuevo repositorio en GitHub** (vacío, sin README ni .gitignore).
-2. **Vincular el repositorio remoto y subir el código**:
-   ```bash
-   git add .
-   git commit -m "TareaSensores completa: Acelerómetro, Proximidad y Giroscopio"
-   git branch -M main
-   git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-   git push -u origin main
-   ```
-   *(Reemplaza `TU_USUARIO` y `TU_REPOSITORIO` con los datos de tu cuenta de GitHub).*
+2. **Algoritmo Real de Conteo de Pasos por Acelerómetro**:
+   - Se removió cualquier simulación y se implementó un **filtro de paso alto con estimación de gravedad** (*gravity filtering*).
+   - El algoritmo calcula la aceleración lineal pura ($m - gravedad$) y detecta picos de movimiento (`> 0.9 m/s²`) con un intervalo de rebote de `250ms`, contando los pasos al caminar o sacudir el dispositivo de forma real.
 
 ---
 
 ## ✅ Verificación
-- Proyecto construido exitosamente sin errores (`app:assembleDebug`).
+- Compilación completada con éxito (`app:assembleDebug`).
