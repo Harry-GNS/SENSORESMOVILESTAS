@@ -3,27 +3,27 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Marca -->
+    <!-- Marca: blanco + naranja -->
     <color name="sensor_orange">#FAA41A</color>
-    <color name="sensor_orange_dark">#D88910</color>
-    <color name="sensor_on_orange">#2A1B00</color>
-    <color name="sensor_orange_container">#FFEFD0</color>
+    <color name="sensor_orange_dark">#E8920A</color>
+    <color name="sensor_on_orange">#FFFFFFFF</color>
+    <color name="sensor_orange_container">#FFF3DC</color>
     <color name="sensor_accent_text">#B45F00</color>
 
     <!-- Superficies y texto -->
-    <color name="sensor_bg">#F7F5F2</color>
+    <color name="sensor_bg">#FFFFFF</color>
     <color name="sensor_surface">#FFFFFF</color>
-    <color name="sensor_outline">#E8E3DC</color>
-    <color name="sensor_track">#EFEAE3</color>
+    <color name="sensor_outline">#F1E4CC</color>
+    <color name="sensor_track">#FFF1D6</color>
     <color name="sensor_text_primary">#1F1B16</color>
-    <color name="sensor_text_secondary">#6F675E</color>
+    <color name="sensor_text_secondary">#6B6B6B</color>
 
     <!-- Estados -->
     <color name="sensor_success">#1B8A4E</color>
-    <color name="sensor_success_container">#DDF3E6</color>
+    <color name="sensor_success_container">#E3F5EA</color>
     <color name="sensor_warning">#B45F00</color>
-    <color name="sensor_warning_container">#FFEFD0</color>
+    <color name="sensor_warning_container">#FFF3DC</color>
     <color name="sensor_danger">#C62828</color>
-    <color name="sensor_danger_container">#FBE0DE</color>
-    <color name="sensor_neutral_container">#EFEAE3</color>
+    <color name="sensor_danger_container">#FDE7E5</color>
+    <color name="sensor_neutral_container">#F4F4F4</color>
 </resources>

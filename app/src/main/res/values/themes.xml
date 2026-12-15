@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.TareaSensores" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.TareaSensores" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/sensor_orange</item>
         <item name="colorOnPrimary">@color/sensor_on_orange</item>
         <item name="colorPrimaryContainer">@color/sensor_orange_container</item>
@@ -78,8 +78,10 @@
     </style>
 
     <style name="Widget.Sensor.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="strokeColor">@color/sensor_outline</item>
-        <item name="android:textColor">@color/sensor_text_primary</item>
+        <item name="strokeColor">@color/sensor_orange</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/sensor_accent_text</item>
+        <item name="rippleColor">@color/sensor_orange_container</item>
         <item name="cornerRadius">16dp</item>
         <item name="android:minHeight">52dp</item>
     </style>

@@ -13,12 +13,23 @@
     <string name="stat_distance">Distancia</string>
     <string name="stat_calories">Calorías</string>
     <string name="btn_reset">Reiniciar</string>
-    <string name="btn_add_step">+1 paso (simular)</string>
     <string name="axes_overline">ACELERACIÓN (m/s²)</string>
     <string name="fall_overline">DETECTOR DE CAÍDAS</string>
     <string name="fall_ok">Monitoreando</string>
     <string name="fall_paused">Pausado</string>
+    <string name="fall_possible">Posible caída…</string>
+    <string name="fall_verifying">Verificando…</string>
     <string name="fall_alert">⚠ Caída detectada</string>
+    <string name="fall_hint_ok">Detecta una caída libre seguida de un golpe y de quietud. Sigue activo al cambiar de pestaña.</string>
+    <string name="fall_hint_paused">El monitoreo está detenido.</string>
+    <string name="fall_hint_possible">Se detectó caída libre. Esperando el impacto…</string>
+    <string name="fall_hint_verifying">Impacto detectado. Comprobando si te mueves…</string>
+    <string name="fall_hint_alert">No se detectó movimiento tras el impacto. Toca «Estoy bien» para cancelar la alerta.</string>
+    <string name="fall_im_ok">Estoy bien</string>
+    <string name="fall_gforce_label">Fuerza G</string>
+    <string name="fall_last_label">Última caída</string>
+    <string name="fall_last_none">Sin registros</string>
+    <string name="stat_cadence">Pasos/min</string>
     <string name="btn_stop">Detener monitoreo</string>
     <string name="btn_resume">Reanudar monitoreo</string>
 
