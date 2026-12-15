@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_accelerometer"
+        android:icon="@drawable/ic_sensor_accel"
+        android:title="@string/nav_accelerometer" />
+    <item
+        android:id="@+id/nav_proximity"
+        android:icon="@drawable/ic_sensor_prox"
+        android:title="@string/nav_proximity" />
+    <item
+        android:id="@+id/nav_gyroscope"
+        android:icon="@drawable/ic_sensor_gyro"
+        android:title="@string/nav_gyroscope" />
+</menu>

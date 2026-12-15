@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="sensor_orange">#FAA41A</color>
+    <color name="sensor_orange_dark">#D88910</color>
+    <color name="sensor_bg">#F8F9FA</color>
+    <color name="sensor_text_primary">#212529</color>
+    <color name="sensor_text_secondary">#6C757D</color>
+</resources>

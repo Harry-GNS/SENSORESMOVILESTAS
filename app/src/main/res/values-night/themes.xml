@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.TareaSensores" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sensor_orange</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/sensor_orange</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/sensor_text_primary</item>
+        <item name="android:windowBackground">@color/sensor_bg</item>
+    </style>
+</resources>

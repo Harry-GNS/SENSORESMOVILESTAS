@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">TareaSensores</string>
+    <string name="nav_accelerometer">Acelerómetro</string>
+    <string name="nav_proximity">Proximidad</string>
+    <string name="nav_gyroscope">Giroscopio</string>
+    <string name="accel_title">Acelerómetro: Pasos y Caídas</string>
+    <string name="prox_title">Sensor de Proximidad y Ahorro</string>
+    <string name="gyro_title">Giroscopio: Nivelador Digital</string>
+</resources>

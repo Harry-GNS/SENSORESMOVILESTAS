@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sensor_bg"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingBottom="90dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/accel_title"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/sensor_text_primary"
+            android:letterSpacing="-0.02"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Monitoreo de movimiento, conteo de pasos y detección de impactos en tiempo real."
+            android:textSize="14sp"
+            android:textColor="@color/sensor_text_secondary"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Step Counter Section (Hero Element) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/white"
+            android:padding="20dp"
+            android:elevation="2dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CONTADOR DE PASOS"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/sensor_orange"
+                android:letterSpacing="0.05" />
+
+            <TextView
+                android:id="@+id/tvSteps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="56sp"
+                android:textStyle="bold"
+                android:textColor="@color/sensor_text_primary"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnResetSteps"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reiniciar Conteo"
+                android:textColor="@color/sensor_text_primary"
+                app:strokeColor="@color/sensor_orange" xmlns:app="http://schemas.android.com/apk/res-auto" />
+        </LinearLayout>
+
+        <!-- Live Acceleration Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/white"
+            android:padding="20dp"
+            android:elevation="2dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ACELERACIÓN EN EJES (m/s²)"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/sensor_orange"
+                android:letterSpacing="0.05"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/tvAxisX"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Eje X: 0.00"
+                android:textSize="15sp"
+                android:textColor="@color/sensor_text_primary"
+                android:paddingVertical="4dp" />
+
+            <TextView
+                android:id="@+id/tvAxisY"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Eje Y: 0.00"
+                android:textSize="15sp"
+                android:textColor="@color/sensor_text_primary"
+                android:paddingVertical="4dp" />
+
+            <TextView
+                android:id="@+id/tvAxisZ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Eje Z: 0.00"
+                android:textSize="15sp"
+                android:textColor="@color/sensor_text_primary"
+                android:paddingVertical="4dp" />
+        </LinearLayout>
+
+        <!-- Fall Detector Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/white"
+            android:padding="20dp"
+            android:elevation="2dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DETECTOR DE CAÍDAS"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/sensor_orange"
+                android:letterSpacing="0.05" />
+
+            <TextView
+                android:id="@+id/tvFallStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Estado: Normal / Monitoreando"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/holo_green_dark"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/btnToggleSensor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Detener Monitoreo"
+                android:backgroundTint="@color/sensor_orange"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
