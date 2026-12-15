@@ -20,8 +20,8 @@ class MainActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            // Apply top padding for status bar, 0 for bottom so bottom nav bar stays pinned at bottom
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            // Apply both top and bottom padding so the UI never overlaps the status bar or the 3-button navigation bar (square, circle, triangle)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 

@@ -29,6 +29,7 @@ class AccelerometerFragment : Fragment(), SensorEventListener {
     private lateinit var tvAxisX: TextView
     private lateinit var tvAxisY: TextView
     private lateinit var tvAxisZ: TextView
+    private lateinit var tvDebugAccel: TextView
     private lateinit var tvSteps: TextView
     private lateinit var tvFallStatus: TextView
     private lateinit var btnResetSteps: Button
@@ -56,6 +57,7 @@ class AccelerometerFragment : Fragment(), SensorEventListener {
         tvAxisX = view.findViewById(R.id.tvAxisX)
         tvAxisY = view.findViewById(R.id.tvAxisY)
         tvAxisZ = view.findViewById(R.id.tvAxisZ)
+        tvDebugAccel = view.findViewById(R.id.tvDebugAccel)
         tvSteps = view.findViewById(R.id.tvSteps)
         tvFallStatus = view.findViewById(R.id.tvFallStatus)
         btnResetSteps = view.findViewById(R.id.btnResetSteps)
@@ -137,14 +139,15 @@ class AccelerometerFragment : Fragment(), SensorEventListener {
 
                 val magnitude = sqrt((x * x + y * y + z * z).toDouble()).toFloat()
 
-                // If hardware step counter is not available, use gravity filtering & peak detection
                 if (stepCounterSensor == null) {
                     gravity = 0.9f * gravity + 0.1f * magnitude
                     val linearAcceleration = magnitude - gravity
 
+                    tvDebugAccel.text = String.format(Locale.getDefault(), "Movimiento lineal: %.2f m/s²", linearAcceleration)
+
                     val currentTime = System.currentTimeMillis()
-                    // Detect step peak when linear acceleration exceeds threshold with debounce
-                    if (linearAcceleration > 0.7f && lastLinearAccel <= 0.7f && (currentTime - lastStepTime > 250)) {
+                    // Highly sensitive threshold (0.4f) to capture steps/walking easily
+                    if (linearAcceleration > 0.4f && lastLinearAccel <= 0.4f && (currentTime - lastStepTime > 200)) {
                         stepCount++
                         tvSteps.text = stepCount.toString()
                         lastStepTime = currentTime

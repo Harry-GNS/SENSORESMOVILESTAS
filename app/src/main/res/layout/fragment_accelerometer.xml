@@ -118,6 +118,15 @@
                 android:textSize="15sp"
                 android:textColor="@color/sensor_text_primary"
                 android:paddingVertical="4dp" />
+
+            <TextView
+                android:id="@+id/tvDebugAccel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Movimiento lineal: 0.00"
+                android:textSize="13sp"
+                android:textColor="@color/sensor_orange"
+                android:layout_marginTop="8dp" />
         </LinearLayout>
 
         <!-- Fall Detector Section -->
