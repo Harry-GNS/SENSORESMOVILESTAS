@@ -1,19 +1,18 @@
-# TareaSensores - Corrección Definitiva del Menú Inferior y Contador de Pasos
+# TareaSensores - Corrección de Solapamiento del Menú e Incremento de Sensibilidad del Contador
 
-Se han corregido los dos errores críticos identificados:
+Se han solucionado los problemas reportados:
 
-## 🔍 Diagnóstico y Solución
+## 🔧 Correcciones Aplicadas
 
-1. **Visibilidad del Menú Inferior (BottomNavigationView)**:
-   - **Causa**: En Material 3, si se asigna un color plano a `app:itemIconTint` y `app:itemTextColor`, los iconos y textos de las pestañas pueden volverse invisibles o no renderizarse correctamente por falta de un selector de estados (*ColorStateList*).
-   - **Solución**: Se creó el archivo de recursos de color [bottom_nav_color.xml](file:///C:/Users/harry/AndroidStudioProjects/TareaSensores/app/src/main/res/color/bottom_nav_color.xml) con estados explícitos para cuando la pestaña está seleccionada (`state_checked="true"`) y no seleccionada, garantizando que el menú inferior sea completamente visible y funcional.
+1. **Corrección de Solapamiento con los Botones del Celular (Cuadrado, Círculo, Triángulo)**:
+   - En [MainActivity.kt](file:///C:/Users/harry/AndroidStudioProjects/TareaSensores/app/src/main/java/com/example/tareasensores/MainActivity.kt), se configuró el listener de *WindowInsets* para aplicar `systemBars.bottom` como *padding* inferior en la vista raíz. Esto levanta toda la interfaz por encima de los botones de navegación del sistema (cuadrado, círculo, triángulo), haciendo que el menú inferior sea completamente visible y operable.
 
-2. **Falla en el Contador de Pasos**:
-   - **Causa**: La variable `lastMagnitude` guardaba la magnitud total con gravedad ($\approx 9.8$) en lugar de la aceleración lineal filtrada, lo que impedía que la condición de cruce por cero/pico se cumpliera al caminar.
-   - **Solución**: Se corrigió la lógica en [AccelerometerFragment.kt](file:///C:/Users/harry/AndroidStudioProjects/TareaSensores/app/src/main/java/com/example/tareasensores/ui/AccelerometerFragment.kt) utilizando `lastLinearAccel` con un umbral optimizado (`0.7f`), lo que permite que al caminar con el teléfono o moverlo, los pasos se detecten e incrementen de manera precisa.
+2. **Alta Sensibilidad en el Contador de Pasos y Métrica de Depuración**:
+   - Se ajustó el umbral de aceleración lineal en [AccelerometerFragment.kt](file:///C:/Users/harry/AndroidStudioProjects/TareaSensores/app/src/main/java/com/example/tareasensores/ui/AccelerometerFragment.kt) a **`0.4f`** (muy sensible), permitiendo que cualquier movimiento al caminar o agitar el teléfono registre pasos inmediatamente.
+   - Se añadió un indicador visual en tiempo real (**"Movimiento lineal: 0.00 m/s²"**) para que puedas comprobar visualmente cómo el acelerómetro responde a tus movimientos.
 
 ---
 
-## 🚀 Repositorio GitHub Actualizado
-- Los cambios ya se encuentran commiteados y subidos correctamente a tu repositorio **SENSORESMOVILESTAS** en GitHub (`Harry-GNS/SENSORESMOVILESTAS`).
+## 🚀 GitHub Sincronizado
+- Cambios commiteados y subidos exitosamente a **Harry-GNS/SENSORESMOVILESTAS** en GitHub.
 - Compilación y build exitosos (`app:assembleDebug`).

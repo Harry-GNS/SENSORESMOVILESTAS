@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sensor_on_orange">#2A1B00</color>
+    <color name="sensor_orange_container">#4A3410</color>
+    <color name="sensor_accent_text">#FFB84D</color>
+
+    <color name="sensor_bg">#14120F</color>
+    <color name="sensor_surface">#1F1C18</color>
+    <color name="sensor_outline">#37322B</color>
+    <color name="sensor_track">#34302A</color>
+    <color name="sensor_text_primary">#F2EEE8</color>
+    <color name="sensor_text_secondary">#B0A79B</color>
+
+    <color name="sensor_success">#5FD08E</color>
+    <color name="sensor_success_container">#17361F</color>
+    <color name="sensor_warning">#FFB84D</color>
+    <color name="sensor_warning_container">#4A3410</color>
+    <color name="sensor_danger">#FF8A80</color>
+    <color name="sensor_danger_container">#4A1F1C</color>
+    <color name="sensor_neutral_container">#34302A</color>
+</resources>

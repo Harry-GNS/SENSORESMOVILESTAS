@@ -2,14 +2,14 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_accelerometer"
-        android:icon="@android:drawable/ic_menu_compass"
+        android:icon="@drawable/ic_sensor_accel"
         android:title="@string/nav_accelerometer" />
     <item
         android:id="@+id/nav_proximity"
-        android:icon="@android:drawable/ic_menu_view"
+        android:icon="@drawable/ic_sensor_prox"
         android:title="@string/nav_proximity" />
     <item
         android:id="@+id/nav_gyroscope"
-        android:icon="@android:drawable/ic_menu_rotate"
+        android:icon="@drawable/ic_sensor_gyro"
         android:title="@string/nav_gyroscope" />
 </menu>

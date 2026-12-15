@@ -8,9 +8,8 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false"
         android:fillViewport="true"
-        android:paddingBottom="90dp">
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -18,128 +17,137 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Header -->
             <TextView
+                style="@style/Text.Sensor.Title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/prox_title"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:textColor="@color/sensor_text_primary"
-                android:letterSpacing="-0.02"
-                android:layout_marginBottom="4dp" />
+                android:text="@string/prox_title" />
 
             <TextView
+                style="@style/Text.Sensor.Subtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Detección de objetos cercanos y modo de ahorro de energía por cobertura."
-                android:textSize="14sp"
-                android:textColor="@color/sensor_text_secondary"
-                android:layout_marginBottom="24dp" />
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="20dp"
+                android:text="@string/prox_subtitle" />
 
-            <!-- Proximity Status Section -->
-            <LinearLayout
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Sensor.Card"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@color/white"
-                android:padding="20dp"
-                android:elevation="2dp"
-                android:layout_marginBottom="16dp">
+                android:layout_height="wrap_content">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="ESTADO DE PROXIMIDAD"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/sensor_orange"
-                    android:letterSpacing="0.05" />
-
-                <TextView
-                    android:id="@+id/tvProximityStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Estado: Alejado"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:textColor="@android:color/holo_green_dark"
-                    android:layout_marginTop="8dp" />
-
-                <TextView
-                    android:id="@+id/tvProximityDistance"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Distancia: -- cm"
-                    android:textSize="14sp"
-                    android:textColor="@color/sensor_text_secondary"
-                    android:layout_marginTop="4dp" />
-            </LinearLayout>
-
-            <!-- Energy Saving Section -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@color/white"
-                android:padding="20dp"
-                android:elevation="2dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="MODO AHORRO DE ENERGÍA"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/sensor_orange"
-                    android:letterSpacing="0.05" />
-
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Al activar este modo, si cubres el sensor de proximidad (ej. en el bolsillo), la pantalla se oscurecerá automáticamente."
-                    android:textSize="14sp"
-                    android:textColor="@color/sensor_text_secondary"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginBottom="16dp" />
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="24dp">
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switchEnergySaving"
+                    <TextView
+                        style="@style/Text.Sensor.Overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/prox_overline" />
+
+                    <FrameLayout
+                        android:id="@+id/proximityBadge"
+                        android:layout_width="132dp"
+                        android:layout_height="132dp"
+                        android:layout_marginTop="20dp"
+                        android:background="@drawable/bg_badge">
+
+                        <ImageView
+                            android:id="@+id/ivProximity"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_sensor_prox"
+                            app:tint="@color/sensor_success" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/tvProximityStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/prox_far"
+                        android:textColor="@color/sensor_success"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvProximityDistance"
+                        style="@style/Text.Sensor.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Distancia: -- cm" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Sensor.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Activar Modo Ahorro"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/sensor_text_primary"
-                    app:thumbTint="@color/sensor_orange"
-                    app:trackTint="@color/sensor_orange_dark" />
-            </LinearLayout>
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        style="@style/Text.Sensor.Overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/energy_overline" />
+
+                    <TextView
+                        style="@style/Text.Sensor.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="12dp"
+                        android:text="@string/energy_desc" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchEnergySaving"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/energy_switch"
+                        android:textColor="@color/sensor_text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </ScrollView>
 
-    <!-- Energy Saving / Screen Off Overlay -->
+    <!-- Overlay de ahorro de energía -->
     <FrameLayout
         android:id="@+id/energySavingOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@android:color/black"
-        android:visibility="gone"
+        android:background="@color/black"
         android:clickable="true"
-        android:focusable="true">
+        android:focusable="true"
+        android:visibility="gone">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:padding="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🔋 Modo Ahorro Activo"
+                android:text="@string/overlay_title"
                 android:textColor="@color/sensor_orange"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -147,11 +155,11 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sensor cubierto. Descubre el sensor para encender."
-                android:textColor="@color/white"
-                android:textSize="14sp"
                 android:layout_marginTop="8dp"
-                android:textAlignment="center" />
+                android:text="@string/overlay_desc"
+                android:textAlignment="center"
+                android:textColor="#B3FFFFFF"
+                android:textSize="14sp" />
         </LinearLayout>
     </FrameLayout>
 

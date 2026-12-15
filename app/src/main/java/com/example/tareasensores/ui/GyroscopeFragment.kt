@@ -10,8 +10,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.tareasensores.R
+import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.sqrt
 
@@ -22,17 +25,24 @@ class GyroscopeFragment : Fragment(), SensorEventListener {
 
     private lateinit var bubbleLevelView: BubbleLevelView
     private lateinit var tvLevelStatus: TextView
-    private lateinit var tvPitchRoll: TextView
+    private lateinit var tvRoll: TextView
+    private lateinit var tvPitch: TextView
+
+    // Valores suavizados para que la burbuja no tiemble
+    private var smoothRoll = 0f
+    private var smoothPitch = 0f
+    private var hasReading = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         val view = inflater.inflate(R.layout.fragment_gyroscope, container, false)
 
         bubbleLevelView = view.findViewById(R.id.bubbleLevelView)
         tvLevelStatus = view.findViewById(R.id.tvLevelStatus)
-        tvPitchRoll = view.findViewById(R.id.tvPitchRoll)
+        tvRoll = view.findViewById(R.id.tvRoll)
+        tvPitch = view.findViewById(R.id.tvPitch)
 
         sensorManager = requireActivity().getSystemService(Context.SENSOR_SERVICE) as SensorManager
         gravitySensor = sensorManager?.getDefaultSensor(Sensor.TYPE_GRAVITY)
@@ -43,8 +53,9 @@ class GyroscopeFragment : Fragment(), SensorEventListener {
 
     override fun onResume() {
         super.onResume()
+        hasReading = false
         gravitySensor?.let {
-            sensorManager?.registerListener(this, it, SensorManager.SENSOR_DELAY_UI)
+            sensorManager?.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
         }
     }
 
@@ -54,28 +65,40 @@ class GyroscopeFragment : Fragment(), SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent?) {
-        if (event?.sensor?.type == Sensor.TYPE_GRAVITY || event?.sensor?.type == Sensor.TYPE_ACCELEROMETER) {
-            val x = event.values[0]
-            val y = event.values[1]
-            val z = event.values[2]
+        if (event == null) return
+        val type = event.sensor.type
+        if (type != Sensor.TYPE_GRAVITY && type != Sensor.TYPE_ACCELEROMETER) return
 
-            // Calculate roll and pitch in degrees
-            val roll = atan2(-x.toDouble(), sqrt((y * y + z * z).toDouble())).toFloat() * (180f / Math.PI.toFloat())
-            val pitch = atan2(y.toDouble(), z.toDouble()).toFloat() * (180f / Math.PI.toFloat())
+        val x = event.values[0]
+        val y = event.values[1]
+        val z = event.values[2]
+        val rad = (180.0 / Math.PI).toFloat()
 
-            bubbleLevelView.setTilt(pitch, roll)
+        val roll = atan2(-x.toDouble(), sqrt((y * y + z * z).toDouble())).toFloat() * rad
+        val pitch = atan2(y.toDouble(), z.toDouble()).toFloat() * rad
 
-            tvPitchRoll.text = String.format("Inclinación X (Roll): %.1f° | Y (Pitch): %.1f°", roll, pitch)
-
-            if (Math.abs(pitch) < 1.5f && Math.abs(roll) < 1.5f) {
-                tvLevelStatus.text = "¡Perfectamente Nivelado!"
-                tvLevelStatus.setTextColor(resources.getColor(android.R.color.holo_green_dark, null))
-            } else {
-                tvLevelStatus.text = "Estado: Inclinado"
-                tvLevelStatus.setTextColor(resources.getColor(android.R.color.holo_orange_dark, null))
-            }
+        if (!hasReading) {
+            smoothRoll = roll; smoothPitch = pitch; hasReading = true
+        } else {
+            smoothRoll += ALPHA * (roll - smoothRoll)
+            smoothPitch += ALPHA * (pitch - smoothPitch)
         }
+
+        bubbleLevelView.setTilt(smoothPitch, smoothRoll)
+        tvRoll.text = String.format(Locale.getDefault(), "X  %+.1f°", smoothRoll)
+        tvPitch.text = String.format(Locale.getDefault(), "Y  %+.1f°", smoothPitch)
+
+        val level = abs(smoothPitch) < BubbleLevelView.LEVEL_THRESHOLD &&
+            abs(smoothRoll) < BubbleLevelView.LEVEL_THRESHOLD
+        tvLevelStatus.setText(if (level) R.string.level_ok else R.string.level_tilted)
+        tvLevelStatus.setTextColor(
+            ContextCompat.getColor(requireContext(), if (level) R.color.sensor_success else R.color.sensor_warning)
+        )
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+
+    private companion object {
+        const val ALPHA = 0.25f
+    }
 }

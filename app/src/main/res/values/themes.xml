@@ -1,13 +1,99 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.TareaSensores" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/sensor_orange</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/sensor_on_orange</item>
+        <item name="colorPrimaryContainer">@color/sensor_orange_container</item>
+        <item name="colorOnPrimaryContainer">@color/sensor_accent_text</item>
         <item name="colorSecondary">@color/sensor_orange</item>
-        <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSecondary">@color/sensor_on_orange</item>
+        <item name="colorSecondaryContainer">@color/sensor_orange_container</item>
+        <item name="colorOnSecondaryContainer">@color/sensor_accent_text</item>
+        <item name="colorSurface">@color/sensor_surface</item>
         <item name="colorOnSurface">@color/sensor_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/sensor_text_secondary</item>
+        <item name="colorSurfaceContainer">@color/sensor_surface</item>
+        <item name="colorOutline">@color/sensor_outline</item>
+        <item name="colorOutlineVariant">@color/sensor_outline</item>
         <item name="android:windowBackground">@color/sensor_bg</item>
+        <item name="android:fontFamily">sans-serif</item>
     </style>
 
     <style name="Theme.TareaSensores" parent="Base.Theme.TareaSensores" />
+
+    <!-- Tarjeta -->
+    <style name="Widget.Sensor.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/sensor_surface</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/sensor_outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
+    <!-- Textos -->
+    <style name="Text" />
+    <style name="Text.Sensor" />
+    <style name="Text.Sensor.Title">
+        <item name="android:textSize">26sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sensor_text_primary</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="Text.Sensor.Subtitle">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/sensor_text_secondary</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
+    <style name="Text.Sensor.Overline">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sensor_accent_text</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="Text.Sensor.Body">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/sensor_text_secondary</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
+    <style name="Text.Sensor.Value">
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/sensor_text_primary</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <!-- Botones -->
+    <style name="Widget.Sensor.Button.Filled" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/sensor_orange</item>
+        <item name="android:textColor">@color/sensor_on_orange</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Sensor.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/sensor_outline</item>
+        <item name="android:textColor">@color/sensor_text_primary</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <!-- Barra inferior -->
+    <style name="Widget.Sensor.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/sensor_surface</item>
+        <item name="itemIconTint">@color/nav_item_color</item>
+        <item name="itemTextColor">@color/nav_item_color</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Sensor.BottomNav.Indicator</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Sensor.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/sensor_orange_container</item>
+    </style>
 </resources>

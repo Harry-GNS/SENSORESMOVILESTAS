@@ -3,7 +3,40 @@
     <string name="nav_accelerometer">Acelerómetro</string>
     <string name="nav_proximity">Proximidad</string>
     <string name="nav_gyroscope">Giroscopio</string>
-    <string name="accel_title">Acelerómetro: Pasos y Caídas</string>
-    <string name="prox_title">Sensor de Proximidad y Ahorro</string>
-    <string name="gyro_title">Giroscopio: Nivelador Digital</string>
+
+    <string name="accel_title">Pasos y caídas</string>
+    <string name="accel_subtitle">Conteo de pasos y detección de impactos en tiempo real.</string>
+    <string name="steps_overline">CONTADOR DE PASOS</string>
+    <string name="source_hw">Sensor del dispositivo</string>
+    <string name="source_accel">Estimado con acelerómetro</string>
+    <string name="steps_goal_format">de %1$d pasos</string>
+    <string name="stat_distance">Distancia</string>
+    <string name="stat_calories">Calorías</string>
+    <string name="btn_reset">Reiniciar</string>
+    <string name="btn_add_step">+1 paso (simular)</string>
+    <string name="axes_overline">ACELERACIÓN (m/s²)</string>
+    <string name="fall_overline">DETECTOR DE CAÍDAS</string>
+    <string name="fall_ok">Monitoreando</string>
+    <string name="fall_paused">Pausado</string>
+    <string name="fall_alert">⚠ Caída detectada</string>
+    <string name="btn_stop">Detener monitoreo</string>
+    <string name="btn_resume">Reanudar monitoreo</string>
+
+    <string name="prox_title">Proximidad y ahorro</string>
+    <string name="prox_subtitle">Detecta objetos cercanos y apaga la pantalla cuando el sensor se cubre.</string>
+    <string name="prox_overline">ESTADO DE PROXIMIDAD</string>
+    <string name="prox_far">Despejado</string>
+    <string name="prox_near">Objeto cerca</string>
+    <string name="prox_unavailable">Sin sensor de proximidad</string>
+    <string name="energy_overline">MODO AHORRO DE ENERGÍA</string>
+    <string name="energy_desc">Si cubres el sensor (por ejemplo, en el bolsillo), la pantalla se oscurece automáticamente.</string>
+    <string name="energy_switch">Activar modo ahorro</string>
+    <string name="overlay_title">🔋 Modo ahorro activo</string>
+    <string name="overlay_desc">Sensor cubierto. Descúbrelo para encender la pantalla.</string>
+
+    <string name="gyro_title">Nivel digital</string>
+    <string name="gyro_subtitle">Apoya el teléfono sobre una superficie y centra la burbuja.</string>
+    <string name="level_overline">ESTADO DE NIVELACIÓN</string>
+    <string name="level_ok">¡Perfectamente nivelado!</string>
+    <string name="level_tilted">Inclinado</string>
 </resources>

@@ -20,7 +20,6 @@ class MainActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            // Apply both top and bottom padding so the UI never overlaps the status bar or the 3-button navigation bar (square, circle, triangle)
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
@@ -32,6 +31,7 @@ class MainActivity : AppCompatActivity() {
             loadFragment(AccelerometerFragment())
         }
 
+        bottomNavigationView.setOnItemReselectedListener { /* ya estamos en esta pestaña */ }
         bottomNavigationView.setOnItemSelectedListener { item ->
             val fragment: Fragment = when (item.itemId) {
                 R.id.nav_accelerometer -> AccelerometerFragment()
@@ -46,6 +46,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
+            .setTransition(androidx.fragment.app.FragmentTransaction.TRANSIT_FRAGMENT_FADE)
             .replace(R.id.fragmentContainer, fragment)
             .commit()
     }
